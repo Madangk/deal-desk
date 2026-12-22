@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Desk: quote, deal economics and approvals</title>
+<meta name="description" content="Build a multi-year, ramped subscription and consumption deal. See TCV, ACV, discount and margin, and who needs to approve it.">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='14' fill='white' text-anchor='middle'%3EDD%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <h1>Deal Desk</h1>
+      <p class="lede">Shape a deal, see what it's worth, and know who has to approve it before you send the quote.</p>
+    </div>
+    <label class="example">Start from an example
+      <select id="example">
+        <option value="">Choose…</option>
+        <option value="starter">Mid-market, 1 year</option>
+        <option value="ramp">Enterprise, 3-year ramp</option>
+        <option value="stretch">Enterprise, heavy discount</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <form class="inputs" id="deal" autocomplete="off">
+    <fieldset>
+      <legend>Customer and term</legend>
+      <p class="hint">Platform: Standard $24K a year, Enterprise $60K a year.</p>
+      <label>Customer<input id="customer" type="text" placeholder="Customer name"></label>
+      <div class="two">
+        <label>Edition
+          <select id="edition"><option value="standard">Standard</option><option value="enterprise">Enterprise</option></select>
+        </label>
+        <label>Term
+          <select id="term"><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5 years</option></select>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Compute credits per year</legend>
+      <p class="hint">List $3.00 per credit, with volume tiers above 100K credits. Different amounts per year make a ramp.</p>
+      <div id="credits" class="credits"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Support, services and training</legend>
+      <label>Support
+        <select id="support"><option value="standard">Standard (included)</option><option value="premium">Premium (15%)</option><option value="mission">Mission-critical (25%)</option></select>
+      </label>
+      <div class="two">
+        <label>Services days<input id="servicesDays" type="number" min="0" step="1"></label>
+        <label>Training seats<input id="trainingSeats" type="number" min="0" step="1"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Commercials</legend>
+      <div class="two">
+        <label>Recurring discount (%)<input id="recurringDiscount" type="number" min="0" max="90" step="0.5"></label>
+        <label>Services discount (%)<input id="servicesDiscount" type="number" min="0" max="100" step="1"></label>
+      </div>
+      <label>Payment terms
+        <select id="payment"><option value="annual">Annual in advance</option><option value="prepaid">Multi-year prepaid</option><option value="quarterly">Quarterly in advance</option><option value="monthly">Monthly in arrears</option></select>
+      </label>
+    </fieldset>
+  </form>
+
+  <section class="results" aria-live="polite">
+    <div class="quote-head print-only">
+      <h2 id="q-title">Quote summary</h2>
+      <p id="q-sub"></p>
+    </div>
+    <ul class="kpis">
+      <li><span>Total contract value</span><b id="k-tcv"></b></li>
+      <li><span>Year-1 ACV</span><b id="k-acv"></b></li>
+      <li><span>ARR at end of term</span><b id="k-arr"></b></li>
+      <li><span>Effective discount</span><b id="k-disc"></b><small id="k-disc-note"></small></li>
+      <li><span>Gross margin</span><b id="k-margin"></b></li>
+    </ul>
+
+    <div class="block">
+      <h2>Deal by year</h2>
+      <div class="table-wrap"><table id="years"></table></div>
+    </div>
+
+    <div class="block">
+      <h2>Approval path</h2>
+      <ol class="approvals" id="approvals"></ol>
+    </div>
+
+    <div class="block">
+      <h2>Give-gets to try</h2>
+      <ul class="gets" id="gets"></ul>
+    </div>
+
+    <div class="actions no-print">
+      <button type="button" id="copy-summary">Copy summary for Deal Desk</button>
+      <button type="button" id="copy-link" class="ghost">Copy share link</button>
+      <button type="button" id="print" class="ghost">Print quote</button>
+      <span id="toast" class="toast" role="status"></span>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Prices, costs and approval rules are for a fictional data platform and live in <code>calc.js</code>, so they can be changed to match any company's price book. Built by <a href="https://madangk.github.io/madankoushikportfolio/">Madan Gopal Koushik</a> · <a href="https://github.com/Madangk/deal-desk">Source on GitHub</a></p>
+</footer>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
